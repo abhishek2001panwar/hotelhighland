@@ -46,9 +46,10 @@ export default function ComboPackagesPage() {
     offset: ["start start", "end start"],
   });
 
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+ const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "36%"]);
+const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-28%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.25]);
+  
 
   const resetZoom = () => {
     setZoomLevel(1);
@@ -116,13 +117,14 @@ export default function ComboPackagesPage() {
       {/* =========================================================
           01 - CORNER MASTHEAD HERO (ORIGINAL HEADING KEPT, BOLD & ZERO BLACK/RED)
       ========================================================== */}
-      <section
+     <section
         ref={heroRef}
-        className="relative w-full h-[88svh] min-h-[620px] max-h-[920px] overflow-hidden flex flex-col justify-between p-6 sm:p-12 lg:p-16"
+        className="relative w-full h-[90svh] min-h-[600px] max-h-[920px] overflow-hidden flex flex-col justify-between p-6 sm:p-12 lg:p-16 bg-[#14100C]"
       >
+        {/* Background Parallax Image (Increased Scroll Speed) */}
         <motion.div
           style={{ y: heroY }}
-          className="absolute inset-x-0 -top-[8%] h-[116%] w-full will-change-transform pointer-events-none transform-gpu"
+          className="absolute inset-x-0 -top-[24%] h-[148%] w-full will-change-transform pointer-events-none transform-gpu"
         >
           <Image
             src={heroBg}
@@ -140,50 +142,58 @@ export default function ComboPackagesPage() {
           />
         </motion.div>
 
-        {/* Deep Botanical Forest Gradient Overlay (Zero Black) */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1D2A24]/90 via-[#1D2A24]/30 to-[#1D2A24]/25 pointer-events-none z-10" />
+        {/* Localized Left-Side Soft Black Overlay Behind Text Area Only */}
+        <div
+          className="absolute bottom-0 left-0 w-full md:w-[72%] lg:w-[58%] h-[70%] sm:h-[64%] pointer-events-none z-10"
+          style={{
+            background:
+              "radial-gradient(ellipse 95% 90% at 15% 88%, rgba(12, 10, 8, 0.88) 0%, rgba(18, 14, 10, 0.62) 48%, rgba(18, 14, 10, 0) 82%)",
+          }}
+        />
 
-        {/* TOP CORNERS */}
+        {/* TOP NAVBAR */}
         <div className="relative z-20 w-full flex items-center justify-between text-[#FDFBF7]">
           <Navbar />
         </div>
 
-        {/* BOTTOM CORNERS */}
+        {/* BOTTOM LEFT EDITORIAL CONTENT */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative z-20 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end text-[#FDFBF7]"
+          className="relative z-20 w-full max-w-[1720px] mx-auto text-[#FDFBF7]"
         >
-          {/* Bottom-Left Heading (Original Text Preserved, Bold Hierarchy) */}
-          <div className="lg:col-span-8">
-            <p className="font-sans text-xs sm:text-sm tracking-[0.3em] uppercase text-amber-200 font-bold mb-3">
-              Enjoy Your Dream Vacation with Us
-            </p>
-            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-semibold leading-[1.04] tracking-[-0.02em] drop-shadow-md">
+          <div className="max-w-2xl text-left">
+            <div className="flex items-center gap-2.5 mb-3.5">
+             
+              <p className="font-sans text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#E5C99B] font-bold">
+                Enjoy Your Dream Vacation with Us
+              </p>
+            </div>
+
+            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.06] tracking-wide drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]">
               Check Our <br />
-              <span className="italic font-normal text-[#F4EFE6]">Combo Packages</span>
+              <span className="italic font-light text-[#F4EFE6]">
+                Combo Packages
+              </span>
             </h1>
-          </div>
 
-          {/* Bottom-Right Bold Enquiries & Contact Details */}
-          <div className="lg:col-span-4 lg:text-right flex flex-col lg:items-end justify-end space-y-3">
-            <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-200 font-bold leading-relaxed">
-              For Any Enquiries Connect With Us:
-            </p>
-
-            <div className="flex flex-col lg:items-end gap-1.5 text-base sm:text-lg font-sans text-[#FDFBF7] font-bold">
+            {/* Left-Aligned Enquiries & Phone Numbers */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-sans font-bold tracking-wide text-[#F4EFE6] drop-shadow-[0_2px_8px_rgba(12,10,8,0.85)]">
+              <Phone className="w-4 h-4 text-[#E5C99B] shrink-0" />
+              <span className="text-[#E5C99B] uppercase tracking-wider text-xs">
+                For Enquiries:
+              </span>
               <a
                 href="tel:+919035034418"
-                className="inline-flex items-center gap-2 hover:text-amber-200 transition-colors"
+                className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors"
               >
-                <Phone className="w-4 h-4 text-amber-200" />
-                <span>+91 90350 34418</span>
+                +91 90350 34418
               </a>
+              <span className="text-[#E5C99B]">/</span>
               <a
                 href="tel:+917619231899"
-                className="inline-flex items-center gap-2 hover:text-amber-200 transition-colors"
+                className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors"
               >
-                <Phone className="w-4 h-4 text-amber-200" />
-                <span>+91 76192 31899</span>
+                +91 76192 31899
               </a>
             </div>
           </div>

@@ -64,7 +64,7 @@ const menuQuickLinks = [
   { label: "Contact Us", href: "/contact" },
   { label: "Blogs", href: "/blogs" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Videos", href: "/videos" },
+  // { label: "Videos", href: "/videos" },
   { label: "Reservation", href: BOOK_NOW_URL, external: true },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms and Conditions", href: "/term-condition" },

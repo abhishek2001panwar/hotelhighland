@@ -84,16 +84,17 @@ export default function About() {
       {/* ========================================================
           01 - FULL PARALLAX HERO (ZERO BLACK / RED, BOLD ENQUIRIES)
       ======================================================== */}
-      <section
+     <section
         ref={heroRef}
-        className="relative w-full h-[90svh] min-h-[640px] max-h-[950px] overflow-hidden flex flex-col justify-end"
+        className="relative w-full h-[90svh] min-h-[600px] max-h-[920px] overflow-hidden flex flex-col justify-end bg-[#14100C]"
       >
+        {/* Background Parallax Image */}
         <motion.div
           style={{ y: imageY }}
           className="absolute inset-x-0 -top-[12%] h-[124%] w-full will-change-transform pointer-events-none transform-gpu"
         >
           <Image
-            src="/06.jpg"
+            src="https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_e63v2je63v2je63v.png"
             alt="Highland Hotel Bengaluru Exterior and Grounds"
             fill
             priority
@@ -108,68 +109,40 @@ export default function About() {
           />
         </motion.div>
 
-        {/* Warm Espresso Bronze Scrims (Zero Black) */}
+        {/* Localized Left-Side Soft Black Overlay Behind Text Area Only */}
         <div
-          className="absolute inset-0 pointer-events-none z-10"
+          className="absolute bottom-0 left-0 w-full md:w-[72%] lg:w-[58%] h-[68%] sm:h-[62%] pointer-events-none z-10"
           style={{
             background:
-              "linear-gradient(to top, rgba(44, 34, 24, 0.88) 0%, rgba(44, 34, 24, 0.42) 45%, rgba(44, 34, 24, 0.22) 100%)",
+              "radial-gradient(ellipse 95% 90% at 15% 88%, rgba(12, 10, 8, 0.88) 0%, rgba(18, 14, 10, 0.62) 48%, rgba(18, 14, 10, 0) 82%)",
           }}
         />
 
+        {/* Minimal Left-Aligned Editorial Content */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 pb-16 sm:pb-20 text-[#FDFBF7]"
+          className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 pb-12 sm:pb-16 text-[#FDFBF7]"
         >
-          <div className="flex items-center gap-2.5 mb-4">
-            
-            <p className="font-sans text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#E5C99B] font-bold">
-              About Us &bull; Highland Hotel Bengaluru
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            {/* Premium 2-line Headline */}
-            <div className="lg:col-span-8">
-              <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl uppercase tracking-[0.04em] leading-[1.12]">
-                <span className="font-light block text-[#F4EFE6]">
-                  Embark on a Journey of
-                </span>
-                <span className="font-bold block tracking-[0.06em] text-[#FDFBF7]">
-                  Wellness &amp; Luxury
-                </span>
-              </h1>
-            </div>
-
-            {/* Right Column */}
-            <div className="lg:col-span-4 lg:text-right">
-              <p className="font-serif text-lg sm:text-xl text-[#FDFBF7] font-bold tracking-[0.18em] uppercase">
-                Explore &bull; Discover &bull; Live
+          <div className="max-w-2xl text-left">
+            <div className="flex items-center gap-2.5 mb-3.5">
+             
+              <p className="font-sans text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#E5C99B] font-bold">
+                About Us &bull; Highland Hotel Bengaluru
               </p>
-              <div className="mt-2.5 flex items-center lg:justify-end gap-3 font-sans text-xs tracking-[0.25em] text-[#E5C99B] uppercase font-bold">
-                <span>Est. 2008</span>
-                <span>&bull;</span>
-                <span>North Bangalore</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bold Enquiries Strip */}
-          <div className="mt-10 pt-6 border-t border-[#FDFBF7]/20 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-sans text-[#F4EFE6]">
-            <div className="flex flex-wrap items-center gap-2 font-bold">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#A1611D]" />
-              <span className="text-[#E5C99B] uppercase tracking-wider">For Enquiries:</span>
-              <a href="tel:+919035034418" className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors">
-                +91 90350 34418
-              </a>
-              <span className="text-[#E5C99B]">/</span>
-              <a href="tel:+917619231899" className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors">
-                +91 76192 31899
-              </a>
             </div>
 
-            <div className="hidden sm:flex items-center gap-2 text-[11px] uppercase font-sans font-bold tracking-widest text-[#E5C99B]">
-              Scroll Down to Explore <span>&darr;</span>
+            <h1 className=" text-3xl sm:text-5xl md:text-6xl uppercase tracking-[0.04em] leading-[1.12] drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]">
+                Embark on a Journey of
+              
+             
+                Wellness &amp; Luxury
+              
+            </h1>
+
+            <div className="mt-4 flex items-center gap-3 font-sans text-xs tracking-[0.25em] text-[#E5C99B] uppercase font-bold">
+              <span>Est. 2008</span>
+              <span>&bull;</span>
+              <span>North Bangalore</span>
             </div>
           </div>
         </motion.div>
@@ -236,7 +209,7 @@ export default function About() {
             {/* Left: Architectural Frame */}
             <div className="lg:col-span-5 relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#DDD4C4] shadow-md bg-[#EAE1D0]">
               <Image
-                src="/about/2.webp"
+                src="https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_e63v2je63v2je63v-3.png"
                 alt="Ayurvedic Wellness Experience"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -437,7 +410,7 @@ export default function About() {
             <div className="bg-[#FDFBF7] rounded-2xl overflow-hidden border border-[#DDD4C4] shadow-xs flex flex-col justify-between">
               <div className="relative h-64 sm:h-72 w-full">
                 <Image
-                  src="/about/5.webp"
+                  src="https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_yfd16lyfd16lyfd1.png"
                   alt="Utsava Banquet Hall Celebrations"
                   fill
                   className="object-cover"

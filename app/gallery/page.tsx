@@ -51,35 +51,25 @@ const dignitaries: Dignitary[] = [
 
 // The 9 General Gallery Images
 const galleryImages = [
- 
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_e63v2je63v2je63v.png",
+  "/gallery2.webp",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_y8ql4fy8ql4fy8ql-1.png",
+  "/gallery4.webp",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_e63v2je63v2je63v-4.png",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_e63v2je63v2je63v-3.png",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_e63v2je63v2je63v-1.png",
   "/gallery/3.webp",
- 
-
- 
   "/gallery/8.webp",
   "/gallery/9.webp",
   "/gallery/10.webp",
   "/gallery/11.webp",
- 
   "/gallery/13.webp",
- 
- 
-  "/gallery/16.webp",
-  "/gallery/17.webp",
-  "/gallery/18.webp",
   "/gallery/19.webp",
   "/gallery/20.webp",
- 
-  
-  
   "/gallery/26.webp",
   "/gallery/27.webp",
   "/gallery/28.webp",
-  "/gallery/29.webp",
-  "/gallery/30.webp",
-  "/gallery/31.webp",
   "/gallery/32.webp",
- 
 ];
 
 export default function GallerySection() {

@@ -18,17 +18,15 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 
-const heroBg = "/banquet.jpg";
+const heroBg = "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_eae8mleae8mleae8-2.png";
 
 const hallImages = [
-  "/banquet/1.webp",
-  "/banquet/2.webp",
-  "/banquet/3.webp",
-  "/banquet/4.webp",
-  "/banquet/5.webp",
-  "/banquet/6.webp",
-  // "/banquet/7.webp",
-  "/banquet/8.webp",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_eae8mleae8mleae8-2.png",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_eae8mleae8mleae8-1.png",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_eae8mleae8mleae8.png",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_yfd16lyfd16lyfd1.png",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_y8ql4fy8ql4fy8ql-1.png",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_y8ql4fy8ql4fy8ql.png"
 ];
 
 const metrics = [
@@ -103,11 +101,12 @@ export default function BanquetHallPage() {
       ========================================================== */}
       <section
         ref={heroRef}
-        className="relative w-full h-[88svh] min-h-[580px] max-h-[860px] overflow-hidden flex flex-col justify-end"
+        className="relative w-full h-[90svh] min-h-[600px] max-h-[920px] overflow-hidden flex flex-col justify-end bg-[#14100C]"
       >
+        {/* Background Parallax Image */}
         <motion.div
           style={{ y: heroY }}
-          className="absolute inset-0 w-full h-full will-change-transform"
+          className="absolute inset-0 w-full h-full will-change-transform pointer-events-none transform-gpu"
         >
           <Image
             src={heroBg}
@@ -117,80 +116,59 @@ export default function BanquetHallPage() {
             quality={92}
             sizes="100vw"
             className="object-cover object-center"
+            style={{
+              imageRendering: "-webkit-optimize-contrast",
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
+            }}
           />
         </motion.div>
 
-        {/* Warm Espresso Bronze Scrims (Zero Black) */}
+        {/* Localized Left-Side Soft Black Overlay Behind Text Area Only */}
         <div
-          className="absolute inset-0 pointer-events-none z-10"
+          className="absolute bottom-0 left-0 w-full md:w-[72%] lg:w-[58%] h-[68%] sm:h-[62%] pointer-events-none z-10"
           style={{
             background:
-              "linear-gradient(to top, rgba(44, 34, 24, 0.88) 0%, rgba(44, 34, 24, 0.42) 45%, rgba(44, 34, 24, 0.18) 100%)",
+              "radial-gradient(ellipse 95% 90% at 15% 88%, rgba(12, 10, 8, 0.88) 0%, rgba(18, 14, 10, 0.62) 48%, rgba(18, 14, 10, 0) 82%)",
           }}
         />
 
+        {/* Minimal Left-Aligned Editorial Content */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
           className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 pb-12 sm:pb-16 text-[#FDFBF7]"
         >
-          <div className="flex items-center gap-2.5 mb-4">
-            
-            <p className="font-sans text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#E5C99B] font-bold">
-              Highland Hotel &bull; Celebrations &amp; Conventions
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8">
-              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold leading-[1.05] tracking-wide">
-                Utsava <br />
-                <span className="italic font-light text-[#F4EFE6]">Banquet Hall</span>
-              </h1>
-            </div>
-
-            <div className="lg:col-span-4 lg:text-right">
-              <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.26em] text-[#F4EFE6] font-bold leading-relaxed">
-                Premier Convention &amp; Event Venue
+          <div className="max-w-2xl text-left">
+            <div className="flex items-center gap-2.5 mb-3.5">
+             
+              <p className="font-sans text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#E5C99B] font-bold">
+                Highland Hotel &bull; Celebrations &amp; Conventions
               </p>
-              <div className="mt-3 flex items-center lg:justify-end gap-3 font-sans text-xs tracking-[0.22em] text-[#E5C99B] font-bold uppercase">
-                <span>200 Seated</span>
-                <span>&bull;</span>
-                <span>600 Floating</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bold Enquiries & #A1611D Button */}
-          <div className="mt-10 pt-6 border-t border-[#FDFBF7]/20 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-sans text-[#F4EFE6]">
-            <div className="flex flex-wrap items-center gap-2 font-bold tracking-wide">
-              <Phone className="w-4 h-4 text-[#E5C99B] shrink-0" />
-              <span className="text-[#E5C99B]">For Any Enquiries Connect With Us:</span>
-              <a
-                href="tel:+919035034418"
-                className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors ml-1"
-              >
-                +91 90350 34418
-              </a>
-              <span>/</span>
-              <a
-                href="tel:+917619231899"
-                className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors"
-              >
-                +91 76192 31899
-              </a>
             </div>
 
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-[#A1611D] hover:bg-[#865017] text-[#FDFBF7] px-7 py-3 rounded-sm font-sans text-xs uppercase tracking-[0.22em] font-bold transition-all shadow-md active:scale-95"
-            >
-              <span>Enquire Now</span>
-              <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
-            </Link>
+            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.06] tracking-wide drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]">
+              Utsava {" "}
+              <span className="italic font-light text-[#F4EFE6]">Banquet Hall</span>
+            </h1>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3 font-sans text-xs tracking-[0.25em] text-[#E5C99B] uppercase font-bold">
+              <span>200 Seated</span>
+              <span>&bull;</span>
+              <span>600 Floating</span>
+            </div>
+
+            <div className="mt-7">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 bg-[#A1611D] hover:bg-[#865017] text-[#FDFBF7] px-7 py-3.5 rounded-xs font-sans text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-md active:scale-95"
+              >
+                <span>Enquire Now</span>
+                <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+              </Link>
+            </div>
           </div>
         </motion.div>
       </section>
-
       {/* =========================================================
           02 - OVERVIEW & NARRATIVE (WIDE TRACKING & BOLD HIGHLIGHTS)
       ========================================================== */}
@@ -322,8 +300,8 @@ export default function BanquetHallPage() {
       {/* =========================================================
           05 - CLEAN UNIFORM LIGHT GALLERY
       ========================================================== */}
-      <section className="bg-[#F4EFE6] border-t border-[#DDD4C4] py-20 sm:py-28 px-6 sm:px-12 lg:px-16">
-        <div className="max-w-7xl mx-auto">
+     <section className="bg-[#F4EFE6] border-t border-[#DDD4C4] py-20 sm:py-28 px-6 sm:px-12 lg:px-16">
+        <div className="max-w-[1600px] mx-auto">
           <div className="pb-8 mb-10 border-b border-[#DDD4C4]">
             <span className="font-sans text-xs uppercase tracking-[0.3em] text-[#A1611D] font-bold block mb-2">
               Venue Gallery
@@ -333,17 +311,17 @@ export default function BanquetHallPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
             {hallImages.map((src, index) => (
               <div
                 key={index}
-                className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-[#EAE1D0] border border-[#DDD4C4] shadow-2xs"
+                className="relative aspect-[5/4] w-full overflow-hidden rounded-lg bg-[#EAE1D0] border border-[#DDD4C4] shadow-xs"
               >
                 <Image
                   src={src}
                   alt={`Highland Utsava Banquet Hall photo ${index + 1}`}
                   fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover object-center"
                   quality={90}
                 />

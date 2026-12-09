@@ -27,8 +27,8 @@ function page() {
       <About />
       <Rooms />
       <Dining />
-      <Ayurveda />
       <VideoShowcaseCarousel />
+      <Ayurveda />
       <Banquet />
       {/* <CarouselSection /> */}
       {/* <VirtualTour /> */}

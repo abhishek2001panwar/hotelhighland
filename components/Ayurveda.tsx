@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Play, Pause } from "lucide-react";
 
 interface WellnessPillar {
   id: string;
@@ -13,7 +12,7 @@ interface WellnessPillar {
   subtitle: string;
   description: string;
   highlights: string[];
-  image: string;
+  video: string;
   tag: string;
 }
 
@@ -26,7 +25,7 @@ const pillars: WellnessPillar[] = [
     description:
       "Traditional practitioner consultations and therapeutic Panchakarma treatments using hand-pressed herbal oils and bespoke dietary balancing.",
     highlights: ["Abhyanga & Shirodhara", "Dosha Assessment", "Herbal Steam"],
-    image: "/ayurveda.webp",
+    video: "https://hsrtiles.in/wp-content/uploads/2026/12/C1045-1.mp4",
     tag: "Core Heritage",
   },
   {
@@ -37,7 +36,7 @@ const pillars: WellnessPillar[] = [
     description:
       "Classical movement sessions guiding vitality through morning asanas, nervous-system calming breathwork, and mindful meditation.",
     highlights: ["Sunrise Flow", "Pranayama Alignment", "Guided Dhyana"],
-    image: "/yoga.webp",
+    video: "https://hsrtiles.in/wp-content/uploads/2026/12/C1015-1.mp4",
     tag: "Mind & Spirit",
   },
   {
@@ -48,7 +47,7 @@ const pillars: WellnessPillar[] = [
     description:
       "Non-invasive holistic treatments activating self-healing through targeted hydrotherapy, detoxifying clay packs, and pure botanical nutrition.",
     highlights: ["Therapeutic Hydrotherapy", "Clay Packs", "Nutritional Therapy"],
-    image: "/naturapathy.webp",
+    video: "https://hsrtiles.in/wp-content/uploads/2026/12/C1062-1.mp4",
     tag: "Natural Vitality",
   },
   {
@@ -59,7 +58,7 @@ const pillars: WellnessPillar[] = [
     description:
       "Gentle micro-point stimulation along classical energy meridians to relieve chronic muscular tension, reduce stress, and restore energetic balance.",
     highlights: ["Classical Meridian Mapping", "Tension Relief", "Qi Circulation"],
-    image: "/acupunture.webp",
+    video: "https://hsrtiles.in/wp-content/uploads/2026/12/C1069-1.mp4",
     tag: "Restorative Flow",
   },
 ];
@@ -68,12 +67,42 @@ const appleEase = [0.16, 1, 0.3, 1] as const;
 
 export default function Wellness() {
   const [activePillarId, setActivePillarId] = useState<string>("ayurveda");
-  const selectedPillar = pillars.find((p) => p.id === activePillarId) || pillars[0];
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+
+  const selectedPillar =
+    pillars.find((p) => p.id === activePillarId) || pillars[0];
+
+  // Sync video playback: only play the card whose button is toggled on
+  useEffect(() => {
+    pillars.forEach((pillar) => {
+      const video = videoRefs.current[pillar.id];
+      if (!video) return;
+
+      if (playingId === pillar.id) {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.play().catch(() => {
+          setPlayingId(null);
+        });
+      } else {
+        video.pause();
+      }
+    });
+  }, [playingId]);
+
+  const handleTogglePlay = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    id: string
+  ) => {
+    e.stopPropagation();
+    setActivePillarId(id);
+    setPlayingId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <section className="relative w-full max-w-full bg-[#FDFBF7] text-[#3A2D21] py-16 sm:py-24 lg:py-28 px-4 sm:px-8 lg:px-14 border-t border-[#E5E0D5] overflow-hidden box-border">
       <div className="max-w-7xl mx-auto w-full">
-
         {/* ================= SECTION HEADER ================= */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -84,7 +113,7 @@ export default function Wellness() {
         >
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 mb-2.5">
-             
+              <span className="w-5 h-[1.5px] bg-[#A1611D]" />
               <p className="font-mono text-[10px] sm:text-xs tracking-[0.28em] uppercase text-[#A1611D] font-bold">
                 Sanctuary of Healing &bull; KEVA Ayurveda
               </p>
@@ -95,15 +124,23 @@ export default function Wellness() {
           </div>
 
           <p className="font-sans text-[#5A4A3B] text-xs sm:text-sm font-normal max-w-md leading-relaxed">
-            <strong className="font-bold text-[#3A2D21]">Four ancient pathways of restorative care</strong>, guided by{" "}
-            <strong className="font-bold text-[#3A2D21]">certified wellness doctors</strong> to return your body and mind to natural equilibrium.
+            <strong className="font-bold text-[#3A2D21]">
+              Four ancient pathways of restorative care
+            </strong>
+            , guided by{" "}
+            <strong className="font-bold text-[#3A2D21]">
+              certified wellness doctors
+            </strong>{" "}
+            to return your body and mind to natural equilibrium.
           </p>
         </motion.div>
 
-        {/* ================= 4 INTERACTIVE PILLARS GRID ================= */}
+        {/* ================= 4 INTERACTIVE PORTRAIT VIDEO PILLARS GRID ================= */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-10">
           {pillars.map((pillar, idx) => {
             const isSelected = pillar.id === activePillarId;
+            const isPlaying = playingId === pillar.id;
+
             return (
               <motion.div
                 key={pillar.id}
@@ -116,38 +153,70 @@ export default function Wellness() {
                   ease: appleEase,
                 }}
                 onClick={() => setActivePillarId(pillar.id)}
-                className={`group relative aspect-[3/4] sm:aspect-[4/5] rounded-2xl overflow-hidden cursor-pointer border transition-all duration-500 shadow-sm ${
+                className={`group relative aspect-[9/16] rounded-2xl overflow-hidden cursor-pointer border transition-all duration-500 shadow-sm bg-[#241B14] ${
                   isSelected
                     ? "ring-2 ring-[#A1611D] ring-offset-2 ring-offset-[#FDFBF7] border-transparent shadow-xl scale-[1.01]"
-                    : "border-[#DDD4C4] opacity-85 hover:opacity-100"
+                    : "border-[#DDD4C4] opacity-90 hover:opacity-100"
                 }`}
               >
-                <Image
-                  src={pillar.image}
-                  alt={pillar.title}
-                  fill
-                  quality={90}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                {/* Video Extracts Its Own First Frame (#t=0.1 + preload="metadata") as Poster */}
+                <video
+                  ref={(el) => {
+                    videoRefs.current[pillar.id] = el;
+                  }}
+                  src={`${pillar.video}#t=0.1`}
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  onLoadedMetadata={(e) => {
+                    if (playingId !== pillar.id && e.currentTarget.currentTime < 0.1) {
+                      e.currentTarget.currentTime = 0.1;
+                    }
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out pointer-events-none"
                 />
 
-                {/* Warm Espresso Bronze Scrim (Zero Black) */}
-                <div
-                  className={`absolute inset-0 bg-gradient-to-t from-[#3A2D21]/85 via-[#3A2D21]/25 to-[#3A2D21]/15 transition-opacity duration-300 ${
-                    isSelected ? "opacity-90" : "opacity-75 group-hover:opacity-85"
-                  }`}
-                />
+                {/* Top Bar: Play/Pause Toggle Button (Left) + Category Pill (Right) */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-[#FDFBF7] z-20">
+                  <button
+                    type="button"
+                    onClick={(e) => handleTogglePlay(e, pillar.id)}
+                    aria-label={
+                      isPlaying
+                        ? `Pause ${pillar.title} video`
+                        : `Play ${pillar.title} video`
+                    }
+                    className={`w-10 h-10 rounded-full backdrop-blur-md border flex items-center justify-center transition-all duration-300 shadow-md cursor-pointer active:scale-95 ${
+                      isPlaying
+                        ? "bg-[#A1611D] border-[#E5C99B] text-[#FDFBF7]"
+                        : "bg-[#241B14]/70 hover:bg-[#A1611D] border-[#FDFBF7]/30 text-[#FDFBF7]"
+                    }`}
+                  >
+                    {isPlaying ? (
+                      <Pause className="w-4 h-4 fill-current" />
+                    ) : (
+                      <Play className="w-4 h-4 fill-current translate-x-[1px]" />
+                    )}
+                  </button>
 
-                {/* Top Category Pill (Warm Bronze Glass, Zero Black) */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-end text-[#FDFBF7] z-10">
-                  <span className="font-mono text-[9px] font-bold uppercase tracking-widest bg-[#3A2D21]/55 backdrop-blur-md px-3 py-1 rounded-full border border-[#FDFBF7]/20 text-[#F4EFE6]">
+                  <span className="font-mono text-[9px] font-bold uppercase tracking-widest bg-[#241B14]/65 backdrop-blur-md px-3 py-1 rounded-full border border-[#FDFBF7]/20 text-[#F4EFE6] pointer-events-none">
                     {pillar.tag}
                   </span>
                 </div>
 
+                {/* Localized Bottom Scrim Behind Title Only (Keeps Video Frame Bright & Clear) */}
+                <div
+                  className="absolute bottom-0 inset-x-0 h-[38%] pointer-events-none z-0"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(20, 15, 11, 0.88) 0%, rgba(20, 15, 11, 0.45) 55%, rgba(20, 15, 11, 0) 100%)",
+                  }}
+                />
+
                 {/* Bottom Title & Active Gold Bar */}
-                <div className="absolute bottom-5 left-5 right-5 text-[#FDFBF7] z-10">
-                  <h3 className="font-serif text-2xl sm:text-3xl font-semibold leading-snug drop-shadow-xs">
+                <div className="absolute bottom-5 left-5 right-5 text-[#FDFBF7] z-10 pointer-events-none">
+                  <h3 className="font-serif text-2xl sm:text-3xl font-semibold leading-snug drop-shadow-[0_2px_10px_rgba(16,12,9,0.85)]">
                     {pillar.title}
                   </h3>
 
@@ -155,7 +224,7 @@ export default function Wellness() {
                     className={`mt-3 h-[2px] transition-all duration-500 ${
                       isSelected
                         ? "w-full bg-[#E5C99B]"
-                        : "w-6 bg-[#FDFBF7]/45 group-hover:w-12 group-hover:bg-[#FDFBF7]"
+                        : "w-6 bg-[#FDFBF7]/50 group-hover:w-12 group-hover:bg-[#FDFBF7]"
                     }`}
                   />
                 </div>
@@ -184,7 +253,7 @@ export default function Wellness() {
               {/* Left Details */}
               <div className="lg:col-span-8">
                 <h3 className="font-serif text-2xl sm:text-3xl text-[#3A2D21] font-bold mb-3">
-                  {selectedPillar.title} &mdash;{" "}
+                  {selectedPillar.title} -{" "}
                   <span className="italic text-[#A1611D] font-semibold">
                     {selectedPillar.subtitle}
                   </span>
@@ -230,7 +299,6 @@ export default function Wellness() {
             </motion.div>
           </AnimatePresence>
         </motion.div>
-
       </div>
     </section>
   );

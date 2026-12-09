@@ -85,7 +85,7 @@ export default function About() {
           {/* Secondary Inset Image */}
           <div className="absolute -bottom-8 right-0 z-10 hidden h-[280px] w-[230px] overflow-hidden rounded-xl border-4 border-[#FDFBF7] bg-[#F4EFE6] shadow-2xl sm:block lg:-right-4">
             <Image
-              src="/about.jpg"
+              src="https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_yfd16lyfd16lyfd1.png"
               alt="Highland Hotel suite room interior"
               fill
               quality={90}

@@ -170,13 +170,14 @@ export default function YogaNaturopathyPage() {
       ========================================================== */}
       <Navbar />
 
-      <section
+    <section
         ref={heroRef}
-        className="relative w-full h-[88svh] min-h-[600px] max-h-[900px] overflow-hidden flex flex-col justify-end"
+        className="relative w-full h-[90svh] min-h-[600px] max-h-[920px] overflow-hidden flex flex-col justify-end bg-[#14100C]"
       >
+        {/* Background Parallax Image */}
         <motion.div
           style={{ y: heroY, scale: heroScale }}
-          className="absolute inset-x-0 -top-[12%] h-[126%] w-full will-change-transform pointer-events-none"
+          className="absolute inset-x-0 -top-[12%] h-[126%] w-full will-change-transform pointer-events-none transform-gpu"
         >
           <Image
             src={heroBg}
@@ -186,78 +187,74 @@ export default function YogaNaturopathyPage() {
             unoptimized
             sizes="100vw"
             className="object-cover object-center"
+            style={{
+              imageRendering: "-webkit-optimize-contrast",
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
+            }}
           />
         </motion.div>
 
-        {/* Warm Espresso Bronze Scrim (Zero Black) */}
+        {/* Localized Left-Side Soft Black Overlay Behind Text Area Only */}
         <div
-          className="absolute inset-0 pointer-events-none z-10"
+          className="absolute bottom-0 left-0 w-full md:w-[72%] lg:w-[58%] h-[70%] sm:h-[64%] pointer-events-none z-10"
           style={{
             background:
-              "linear-gradient(to top, rgba(44, 34, 24, 0.88) 0%, rgba(44, 34, 24, 0.4) 45%, rgba(44, 34, 24, 0.18) 100%)",
+              "radial-gradient(ellipse 95% 90% at 15% 88%, rgba(12, 10, 8, 0.88) 0%, rgba(18, 14, 10, 0.62) 48%, rgba(18, 14, 10, 0) 82%)",
           }}
         />
 
+        {/* Minimal Left-Aligned Editorial Content */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-20 pb-16 sm:pb-20 text-[#FDFBF7]"
+          className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 pb-12 sm:pb-16 text-[#FDFBF7]"
         >
-          <div className="flex items-center gap-2.5 mb-4">
-           
-            <p className="font-sans text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#E5C99B] font-bold">
-              KEVA Wellness &bull; Holistic Nature Care
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8">
-              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] font-bold leading-[1.05] tracking-wide drop-shadow-sm">
-                Yoga, Naturopathy <br />
-                <span className="italic font-light text-[#F4EFE6]">
-                  &amp; Acupuncture
-                </span>
-              </h1>
-            </div>
-
-            <div className="lg:col-span-4 lg:text-right">
-              <p className="font-serif italic text-lg sm:text-xl text-[#F4EFE6] font-semibold leading-relaxed tracking-wide">
-                &ldquo;Cultivating strength, balance, and the innate power to heal.&rdquo;
+          <div className="max-w-2xl text-left">
+            <div className="flex items-center gap-2.5 mb-3.5">
+             
+              <p className="font-sans text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#E5C99B] font-bold">
+                KEVA Wellness &bull; Holistic Nature Care
               </p>
             </div>
-          </div>
 
-          {/* Bold Appointment Strip & #A1611D Button */}
-          <div className="mt-10 pt-6 border-t border-[#FDFBF7]/20 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-sans text-[#F4EFE6]">
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-bold tracking-wide">
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#E5C99B] shrink-0" />
-                <span className="text-[#E5C99B]">Appointment:</span>
+            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.06] tracking-wide drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]">
+              Yoga, Naturopathy <br />
+              <span className="italic font-light text-[#F4EFE6]">
+                &amp; Acupuncture
+              </span>
+            </h1>
+
+            <p className="mt-4 font-serif italic text-base sm:text-lg text-[#F4EFE6] font-normal leading-relaxed tracking-wide max-w-lg drop-shadow-[0_2px_10px_rgba(12,10,8,0.85)]">
+              &ldquo;Cultivating strength, balance, and the innate power to heal.&rdquo;
+            </p>
+
+            {/* Left-Aligned Appointment CTA & Contact Details */}
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+              <a
+                href="tel:+919035034425"
+                className="inline-flex items-center justify-center gap-2 bg-[#A1611D] hover:bg-[#865017] text-[#FDFBF7] px-7 py-3.5 rounded-xs font-sans text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-md active:scale-95 w-fit"
+              >
+                <span>Get an Appointment</span>
+                <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+              </a>
+
+              <div className="flex flex-col gap-1 text-xs font-sans font-bold tracking-wide text-[#F4EFE6] drop-shadow-[0_2px_8px_rgba(12,10,8,0.85)]">
                 <a
                   href="tel:+919035034425"
-                  className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#E5C99B] transition-colors"
                 >
-                  +91-9035034425
+                  <Phone className="w-3.5 h-3.5 text-[#E5C99B] shrink-0" />
+                  <span>+91-9035034425</span>
                 </a>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#E5C99B] shrink-0" />
                 <a
                   href="mailto:kevahesarghatta@kevaayurveda.com"
-                  className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#E5C99B] transition-colors"
                 >
-                  kevahesarghatta@kevaayurveda.com
+                  <Mail className="w-3.5 h-3.5 text-[#E5C99B] shrink-0" />
+                  <span>kevahesarghatta@kevaayurveda.com</span>
                 </a>
               </div>
             </div>
-
-            <a
-              href="tel:+919035034425"
-              className="inline-flex items-center gap-2 bg-[#A1611D] hover:bg-[#865017] text-[#FDFBF7] px-7 py-3 rounded-sm font-sans text-xs uppercase tracking-[0.22em] font-bold transition-all shadow-md active:scale-95"
-            >
-              <span>Get an Appointment</span>
-              <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
-            </a>
           </div>
         </motion.div>
       </section>

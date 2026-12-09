@@ -160,13 +160,14 @@ export default function AyurvedaPage() {
           01 - PARALLAX HERO (ZERO BLACK / RED, BOLD ENQUIRIES, #A1611D CTA)
       ========================================================== */}
       <Navbar />
-      <section
+ <section
         ref={heroRef}
-        className="relative w-full h-[90svh] min-h-[620px] max-h-[920px] overflow-hidden flex flex-col justify-end"
+        className="relative w-full h-[90svh] min-h-[600px] max-h-[920px] overflow-hidden flex flex-col justify-end bg-[#14100C]"
       >
+        {/* Background Parallax Image */}
         <motion.div
           style={{ y: heroY, scale: heroScale }}
-          className="absolute inset-x-0 -top-[12%] h-[126%] w-full will-change-transform pointer-events-none"
+          className="absolute inset-x-0 -top-[12%] h-[126%] w-full will-change-transform pointer-events-none transform-gpu"
         >
           <Image
             src={heroBg}
@@ -176,78 +177,74 @@ export default function AyurvedaPage() {
             unoptimized
             sizes="100vw"
             className="object-cover object-center"
+            style={{
+              imageRendering: "-webkit-optimize-contrast",
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
+            }}
           />
         </motion.div>
 
-        {/* Warm Espresso Bronze Scrims (Zero Black) */}
+        {/* Localized Left-Side Soft Black Overlay Behind Text Area Only */}
         <div
-          className="absolute inset-0 pointer-events-none z-10"
+          className="absolute bottom-0 left-0 w-full md:w-[72%] lg:w-[58%] h-[70%] sm:h-[64%] pointer-events-none z-10"
           style={{
             background:
-              "linear-gradient(to top, rgba(44, 34, 24, 0.88) 0%, rgba(44, 34, 24, 0.42) 45%, rgba(44, 34, 24, 0.2) 100%)",
+              "radial-gradient(ellipse 95% 90% at 15% 88%, rgba(12, 10, 8, 0.88) 0%, rgba(18, 14, 10, 0.62) 48%, rgba(18, 14, 10, 0) 82%)",
           }}
         />
 
+        {/* Minimal Left-Aligned Editorial Content */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-20 pb-16 sm:pb-20 text-[#FDFBF7]"
+          className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 pb-12 sm:pb-16 text-[#FDFBF7]"
         >
-          <div className="flex items-center gap-2.5 mb-4">
-            <span className="w-5 h-[1.5px] bg-[#E5C99B]" />
-            <p className="font-sans text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#E5C99B] font-bold">
-              KEVA Ayurveda &bull; The Best Place For Nature Care
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8">
-              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold leading-[1.04] tracking-wide drop-shadow-sm">
-                Ayurveda <br />
-                <span className="italic font-light text-[#F4EFE6]">
-                  &amp; Holistic Wellness
-                </span>
-              </h1>
-            </div>
-
-            <div className="lg:col-span-4 lg:text-right">
-              <p className="font-serif italic text-lg sm:text-xl text-[#F4EFE6] font-semibold leading-relaxed tracking-wide">
-                &ldquo;Restoring harmony across body, mind, and spirit.&rdquo;
+          <div className="max-w-2xl text-left">
+            <div className="flex items-center gap-2.5 mb-3.5">
+              
+              <p className="font-sans text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#E5C99B] font-bold">
+                KEVA Ayurveda &bull; The Best Place For Nature Care
               </p>
             </div>
-          </div>
 
-          {/* Bold Appointment Contact & #A1611D Button */}
-          <div className="mt-10 pt-6 border-t border-[#FDFBF7]/20 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-sans text-[#F4EFE6]">
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-bold tracking-wide">
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#E5C99B] shrink-0" />
-                <span className="text-[#E5C99B]">Appointment:</span>
+            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.06] tracking-wide drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]">
+              Ayurveda <br />
+              <span className="italic font-light text-[#F4EFE6]">
+                &amp; Holistic Wellness
+              </span>
+            </h1>
+
+            <p className="mt-4 font-serif italic text-base sm:text-lg text-[#F4EFE6] font-normal leading-relaxed tracking-wide max-w-lg drop-shadow-[0_2px_10px_rgba(12,10,8,0.85)]">
+              &ldquo;Restoring harmony across body, mind, and spirit.&rdquo;
+            </p>
+
+            {/* Left-Aligned Appointment Details & Primary CTA */}
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+              <a
+                href="tel:+919035034425"
+                className="inline-flex items-center justify-center gap-2 bg-[#A1611D] hover:bg-[#865017] text-[#FDFBF7] px-7 py-3.5 rounded-xs font-sans text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-md active:scale-95 w-fit"
+              >
+                <span>Book Consultation</span>
+                <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+              </a>
+
+              <div className="flex flex-col gap-1 text-xs font-sans font-bold tracking-wide text-[#F4EFE6] drop-shadow-[0_2px_8px_rgba(12,10,8,0.85)]">
                 <a
                   href="tel:+919035034425"
-                  className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#E5C99B] transition-colors"
                 >
-                  +91-9035034425
+                  <Phone className="w-3.5 h-3.5 text-[#E5C99B] shrink-0" />
+                  <span>+91-9035034425</span>
                 </a>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#E5C99B] shrink-0" />
                 <a
                   href="mailto:kevahesarghatta@kevaayurveda.com"
-                  className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#E5C99B] transition-colors"
                 >
-                  kevahesarghatta@kevaayurveda.com
+                  <Mail className="w-3.5 h-3.5 text-[#E5C99B] shrink-0" />
+                  <span>kevahesarghatta@kevaayurveda.com</span>
                 </a>
               </div>
             </div>
-
-            <a
-              href="tel:+919035034425"
-              className="inline-flex items-center gap-2 bg-[#A1611D] hover:bg-[#865017] text-[#FDFBF7] px-7 py-3 rounded-sm font-sans text-xs uppercase tracking-[0.22em] font-bold transition-all shadow-md active:scale-95"
-            >
-              <span>Book Consultation</span>
-              <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
-            </a>
           </div>
         </motion.div>
       </section>
@@ -255,9 +252,10 @@ export default function AyurvedaPage() {
       {/* =========================================================
           02 - AYURVEDIC TRADITIONS (WIDE TRACKING & BOLD HIGHLIGHTS)
       ========================================================== */}
-      <section className="px-6 sm:px-12 lg:px-20 max-w-7xl mx-auto py-20 sm:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-          <div className="lg:col-span-6 space-y-6">
+   <section className="px-6 sm:px-12 lg:px-20 max-w-7xl mx-auto py-20 sm:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left Column: Editorial Text */}
+          <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-2">
               <Flower2 className="w-4 h-4 text-[#A1611D] stroke-[2.2]" />
               <span className="font-sans text-xs uppercase tracking-[0.3em] text-[#A1611D] font-bold">
@@ -304,15 +302,19 @@ export default function AyurvedaPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden bg-[#EAE1D0] border border-[#DDD4C4] shadow-xl">
-            <Image
-              src={traditionImg}
-              alt="Ayurvedic traditions and healing therapies"
-              fill
-              unoptimized
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center"
-            />
+          {/* Right Column: Portrait Video Frame */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[380px] aspect-[9/16] rounded-2xl overflow-hidden bg-[#EAE1D0] border border-[#DDD4C4] shadow-xl">
+              <video
+                src="https://hsrtiles.in/wp-content/uploads/2026/12/C1077.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -320,21 +322,26 @@ export default function AyurvedaPage() {
       {/* =========================================================
           03 - ACUPUNCTURE (WIDE TRACKING & BOLD HIGHLIGHTS)
       ========================================================== */}
-      <section className="bg-[#F4EFE6] py-20 sm:py-28 px-6 sm:px-12 lg:px-20 border-y border-[#DDD4C4]">
+    <section className="bg-[#F4EFE6] py-20 sm:py-28 px-6 sm:px-12 lg:px-20 border-y border-[#DDD4C4]">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-            <div className="lg:col-span-6 relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden bg-[#EAE1D0] border border-[#DDD4C4] shadow-xl order-2 lg:order-1">
-              <Image
-                src={acupunctureImg}
-                alt="Acupuncture therapy at Highland"
-                fill
-                unoptimized
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-center"
-              />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Left Column: Portrait Video Frame */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-start order-2 lg:order-1">
+              <div className="relative w-full max-w-[380px] aspect-[9/16] rounded-2xl overflow-hidden bg-[#EAE1D0] border border-[#DDD4C4] shadow-xl">
+                <video
+                  src="https://hsrtiles.in/wp-content/uploads/2026/12/C1068.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-6 order-1 lg:order-2">
+            {/* Right Column: Editorial Text */}
+            <div className="lg:col-span-7 space-y-6 order-1 lg:order-2">
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-[#A1611D] stroke-[2.2]" />
                 <span className="font-sans text-xs uppercase tracking-[0.3em] text-[#A1611D] font-bold">

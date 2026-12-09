@@ -46,13 +46,14 @@ export default function SangamGoshalaPage() {
       {/* =========================================================
           01 - HERO BANNER (ZERO BLACK / RED, #A1611D CTA, WIDE TRACKING)
       ========================================================== */}
-      <section
+     <section
         ref={heroRef}
-        className="relative w-full h-[90svh] min-h-[620px] max-h-[920px] overflow-hidden flex flex-col justify-end"
+        className="relative w-full h-[90svh] min-h-[600px] max-h-[920px] overflow-hidden flex flex-col justify-end bg-[#14100C]"
       >
+        {/* Background Parallax Image */}
         <motion.div
           style={{ y: heroY, scale: heroScale }}
-          className="absolute inset-x-0 -top-[12%] h-[126%] w-full will-change-transform pointer-events-none"
+          className="absolute inset-x-0 -top-[12%] h-[126%] w-full will-change-transform pointer-events-none transform-gpu"
         >
           <Image
             src={heroImg}
@@ -62,71 +63,72 @@ export default function SangamGoshalaPage() {
             unoptimized
             sizes="100vw"
             className="object-cover object-center"
+            style={{
+              imageRendering: "-webkit-optimize-contrast",
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
+            }}
           />
         </motion.div>
 
-        {/* Warm Espresso Bronze Scrims (Zero Black) */}
+        {/* Localized Left-Side Soft Black Overlay Behind Text Area Only */}
         <div
-          className="absolute inset-0 pointer-events-none z-10"
+          className="absolute bottom-0 left-0 w-full md:w-[72%] lg:w-[58%] h-[70%] sm:h-[64%] pointer-events-none z-10"
           style={{
             background:
-              "linear-gradient(to top, rgba(44, 34, 24, 0.9) 0%, rgba(44, 34, 24, 0.42) 45%, rgba(44, 34, 24, 0.2) 100%)",
+              "radial-gradient(ellipse 95% 90% at 15% 88%, rgba(12, 10, 8, 0.88) 0%, rgba(18, 14, 10, 0.62) 48%, rgba(18, 14, 10, 0) 82%)",
           }}
         />
 
+        {/* Minimal Left-Aligned Editorial Content */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 pb-16 sm:pb-20 text-[#FDFBF7]"
+          className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 pb-12 sm:pb-16 text-[#FDFBF7]"
         >
-          <div className="flex items-center gap-2.5 mb-4">
-            
-            <p className="font-sans text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#E5C99B] font-bold">
-              Devotional &bull; Compassionate Seva
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8">
-              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold leading-[1.04] tracking-wide drop-shadow-sm">
-                Our Sangam <br />
-                <span className="italic font-light text-[#F4EFE6]">Goshala</span>
-              </h1>
-            </div>
-
-            <div className="lg:col-span-4 lg:text-right">
-              <p className="font-serif italic text-lg sm:text-xl text-[#F4EFE6] font-semibold leading-relaxed tracking-wide">
-                &ldquo;A sanctuary of love, care, and sacred tradition.&rdquo;
+          <div className="max-w-2xl text-left">
+            <div className="flex items-center gap-2.5 mb-3.5">
+             
+              <p className="font-sans text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#E5C99B] font-bold">
+                Devotional &bull; Compassionate Seva
               </p>
             </div>
-          </div>
 
-          {/* Bold Enquiries Strip & #A1611D CTA */}
-          <div className="mt-10 pt-6 border-t border-[#FDFBF7]/20 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-sans text-[#F4EFE6]">
-            <div className="flex flex-wrap items-center gap-2 font-bold tracking-wide">
-              <Phone className="w-4 h-4 text-[#E5C99B] shrink-0" />
-              <span className="text-[#E5C99B]">Direct Enquiries:</span>
+            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.06] tracking-wide drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]">
+              Our Sangam <br />
+              <span className="italic font-light text-[#F4EFE6]">Goshala</span>
+            </h1>
+
+            <p className="mt-4 font-serif italic text-base sm:text-lg text-[#F4EFE6] font-normal leading-relaxed tracking-wide max-w-lg drop-shadow-[0_2px_10px_rgba(12,10,8,0.85)]">
+              &ldquo;A sanctuary of love, care, and sacred tradition.&rdquo;
+            </p>
+
+            {/* Left-Aligned CTA & Direct Enquiries */}
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
               <a
-                href="tel:+919035034418"
-                className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors ml-1"
+                href="mailto:sangamgoshala@gmail.com"
+                className="inline-flex items-center justify-center gap-2 bg-[#A1611D] hover:bg-[#865017] text-[#FDFBF7] px-7 py-3.5 rounded-xs font-sans text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-md active:scale-95 w-fit"
               >
-                +91 90350 34418
+                <span>Connect With Us</span>
+                <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
               </a>
-              <span className="text-[#E5C99B]">/</span>
-              <a
-                href="tel:+917619231899"
-                className="text-[#FDFBF7] hover:text-[#E5C99B] transition-colors"
-              >
-                +91 76192 31899
-              </a>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs font-sans font-bold tracking-wide text-[#F4EFE6] drop-shadow-[0_2px_8px_rgba(12,10,8,0.85)]">
+                <Phone className="w-3.5 h-3.5 text-[#E5C99B] shrink-0" />
+                <a
+                  href="tel:+919035034418"
+                  className="hover:text-[#E5C99B] transition-colors"
+                >
+                  +91 90350 34418
+                </a>
+                <span className="text-[#E5C99B]">/</span>
+                <a
+                  href="tel:+917619231899"
+                  className="hover:text-[#E5C99B] transition-colors"
+                >
+                  +91 76192 31899
+                </a>
+              </div>
             </div>
-
-            <a
-              href="mailto:sangamgoshala@gmail.com"
-              className="inline-flex items-center gap-2 bg-[#A1611D] hover:bg-[#865017] text-[#FDFBF7] px-7 py-3 rounded-sm font-sans text-xs uppercase tracking-[0.22em] font-bold transition-all shadow-md active:scale-95"
-            >
-              <span>Connect With Us</span>
-              <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
-            </a>
           </div>
         </motion.div>
       </section>

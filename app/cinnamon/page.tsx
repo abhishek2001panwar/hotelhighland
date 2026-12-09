@@ -54,20 +54,41 @@ const culinaryGallery = [
     src: "/cinnamon/5.webp",
     span: "md:col-span-4 aspect-[4/3]",
   },
-  {
-    src: "/cinnamon/6.webp",
-    span: "md:col-span-4 aspect-[4/3]",
-  },
-  // {
-  //   src: "/cinnamon/7.webp",
-  //   span: "md:col-span-4 aspect-[4/3]",
-  // },
-  {
-    src: "/cinnamon/8.webp",
-    span: "md:col-span-4 aspect-[4/3]",
-  },
+  
   {
     src: "/cinnamon/9.webp",
+    span: "md:col-span-4 aspect-[4/3]",
+  },
+  {
+    src: "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_sod3vjsod3vjsod3-4.png",
+    span: "md:col-span-4 aspect-square",
+  },
+  {
+    src: "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_sod3vjsod3vjsod3-1.png",
+    span: "md:col-span-4 aspect-square",
+  },
+  {
+    src: "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_sod3vjsod3vjsod3-7.png",
+    span: "md:col-span-4 aspect-square",
+  },
+  {
+    src: "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_sod3vjsod3vjsod3.png",
+    span: "md:col-span-4 aspect-[4/3]",
+  },
+  {
+    src: "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_sod3vjsod3vjsod3-5.png",
+    span: "md:col-span-4 aspect-[4/3]",
+  },
+  {
+    src: "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_sod3vjsod3vjsod3-2.png",
+    span: "md:col-span-4 aspect-[4/3]",
+  },
+  {
+    src: "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_sod3vjsod3vjsod3-6.png",
+    span: "md:col-span-4 aspect-[4/3]",
+  },
+  {
+    src: "https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_sod3vjsod3vjsod3-3.png",
     span: "md:col-span-4 aspect-[4/3]",
   },
 ];
@@ -91,9 +112,9 @@ export default function CinnamonRestaurantPage() {
       {/* =========================================================
           01 - EDITORIAL HERO (ZERO BLACK / RED, BOLD ENQUIRIES, #A1611D CTA)
       ========================================================== */}
-      <section
+     <section
         ref={heroRef}
-        className="relative w-full h-[88svh] min-h-[600px] max-h-[900px] overflow-hidden flex flex-col justify-end p-6 sm:p-12 lg:p-16"
+        className="relative w-full h-[88svh] min-h-[600px] max-h-[900px] overflow-hidden flex flex-col justify-end p-6 sm:p-12 lg:p-16 bg-[#14100C]"
       >
         <motion.div
           style={{ y: heroY }}
@@ -113,12 +134,19 @@ export default function CinnamonRestaurantPage() {
           />
         </motion.div>
 
-        {/* Warm Espresso Bronze Scrim (Zero Black) */}
+        {/* Localized Overlays Behind Text Regions Only (Keeps Upper Photo Bright & Clear) */}
         <div
-          className="absolute inset-0 pointer-events-none z-10"
+          className="absolute bottom-0 left-0 w-full lg:w-[64%] h-[58%] pointer-events-none z-10"
           style={{
             background:
-              "linear-gradient(to top, rgba(44, 34, 24, 0.88) 0%, rgba(44, 34, 24, 0.42) 45%, rgba(44, 34, 24, 0.22) 100%)",
+              "radial-gradient(ellipse 95% 90% at 15% 88%, rgba(12, 10, 8, 0.88) 0%, rgba(18, 14, 10, 0.62) 48%, rgba(18, 14, 10, 0) 82%)",
+          }}
+        />
+        <div
+          className="hidden lg:block absolute bottom-0 right-0 w-[52%] h-[58%] pointer-events-none z-10"
+          style={{
+            background:
+              "radial-gradient(ellipse 95% 90% at 85% 88%, rgba(12, 10, 8, 0.88) 0%, rgba(18, 14, 10, 0.62) 48%, rgba(18, 14, 10, 0) 82%)",
           }}
         />
 
@@ -134,7 +162,7 @@ export default function CinnamonRestaurantPage() {
                 Meet Our Multicuisine Restaurant
               </p>
             </div>
-            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-bold leading-[1.04] tracking-wide drop-shadow-sm">
+            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-bold leading-[1.04] tracking-wide drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]">
               Cinnamon <br />
               <span className="italic font-light text-[#F4EFE6]">
                 Multicuisine Restaurant
@@ -144,12 +172,12 @@ export default function CinnamonRestaurantPage() {
 
           {/* Bottom-Right Info & Action */}
           <div className="lg:col-span-4 lg:text-right flex flex-col lg:items-end justify-end space-y-4">
-            <p className="font-serif italic text-base sm:text-lg text-[#F4EFE6] font-semibold leading-snug tracking-wide max-w-sm">
+            <p className="font-serif italic text-base sm:text-lg text-[#F4EFE6] font-semibold leading-snug tracking-wide max-w-sm drop-shadow-[0_2px_10px_rgba(12,10,8,0.85)]">
               &ldquo;Where every dish tells a story and every meal becomes a cherished memory.&rdquo;
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3 text-xs sm:text-sm font-sans text-[#F4EFE6]">
-              <div className="flex items-center gap-2 font-bold tracking-wide">
+              <div className="flex items-center gap-2 font-bold tracking-wide drop-shadow-[0_2px_8px_rgba(12,10,8,0.85)]">
                 <Phone className="w-4 h-4 text-[#E5C99B] shrink-0" />
                 <span className="text-[#E5C99B]">Enquiries:</span>
                 <a

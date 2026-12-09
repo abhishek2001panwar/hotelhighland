@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
 
       },
+       {
+        protocol: "https",
+        hostname: "hsrtiles.in",
+
+      },
      
       {
         protocol: "https",

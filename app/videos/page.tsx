@@ -20,6 +20,10 @@ const heroBg =
 
 // 1. Landscape / Cinematic Videos
 const landscapeVideos = [
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C0969_enhanced_4k-6.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C1129.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C1126.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C0974.mp4",
   "https://hsrtiles.in/wp-content/uploads/2026/10/Untitled-design.mp4",
   "https://hsrtiles.in/wp-content/uploads/2026/10/IMG_4071-1.mp4",
   "https://hsrtiles.in/wp-content/uploads/2026/10/FISH-FINAL.mov",
@@ -32,6 +36,15 @@ const landscapeVideos = [
 
 // 2. Portrait / Reel-Style Videos (Placed in last)
 const portraitVideos = [
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C1094.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C1095.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C1057.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C1038.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C1024.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C1014.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C1003.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C0988.mp4",
+  "https://hsrtiles.in/wp-content/uploads/2026/12/C0984.mp4",
   "https://hsrtiles.in/wp-content/uploads/2026/10/PASTA-VID.mov",
   "https://hsrtiles.in/wp-content/uploads/2026/10/interior-final.mov",
   "https://hsrtiles.in/wp-content/uploads/2026/10/SPRING-ROOL-FINAL-.mov",
