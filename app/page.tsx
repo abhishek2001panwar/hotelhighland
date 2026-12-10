@@ -17,7 +17,7 @@ import Rooms from '@/components/Rooms'
 import VideoShowcaseCarousel from '@/components/Video'
 import VirtualTour from '@/components/VirtualTour'
 import React from 'react'
-
+// export const dynamic = "force-static";
 function page() {
   return (
     <div>
