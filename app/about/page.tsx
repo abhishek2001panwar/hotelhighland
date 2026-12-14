@@ -84,7 +84,7 @@ export default function About() {
       {/* ========================================================
           01 - FULL PARALLAX HERO (ZERO BLACK / RED, BOLD ENQUIRIES)
       ======================================================== */}
-     <section
+      <section
         ref={heroRef}
         className="relative w-full h-[90svh] min-h-[600px] max-h-[920px] overflow-hidden flex flex-col justify-end bg-[#14100C]"
       >
@@ -124,19 +124,19 @@ export default function About() {
           className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 pb-12 sm:pb-16 text-[#FDFBF7]"
         >
           <div className="max-w-2xl text-left">
-            <div className="flex items-center gap-2.5 mb-3.5">
-             
-              <p className="font-sans text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#E5C99B] font-bold">
-                About Us &bull; Highland Hotel Bengaluru
-              </p>
+            {/* Highlighted Location Badge with Frosted Espresso Background & Gold Border */}
+            <div className="mb-4">
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#1C150F]/80 backdrop-blur-md border border-[#E5C99B]/45 shadow-[0_4px_16px_rgba(12,9,7,0.65)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E5C99B]" />
+                <p className="font-sans text-[10.5px] sm:text-xs tracking-[0.26em] uppercase text-[#F4DFB6] font-bold">
+                  About Us &bull; Highland Hotel Bengaluru
+                </p>
+              </div>
             </div>
 
-            <h1 className=" text-3xl sm:text-5xl md:text-6xl uppercase tracking-[0.04em] leading-[1.12] drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]">
-                Embark on a Journey of
-              
-             
-                Wellness &amp; Luxury
-              
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl uppercase tracking-[0.04em] leading-[1.12] drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]">
+              Embark on a Journey of <br className="hidden sm:inline" />
+              Wellness &amp; Luxury
             </h1>
 
             <div className="mt-4 flex items-center gap-3 font-sans text-xs tracking-[0.25em] text-[#E5C99B] uppercase font-bold">

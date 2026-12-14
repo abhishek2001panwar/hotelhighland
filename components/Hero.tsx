@@ -118,21 +118,24 @@ export default function Hero() {
         className="relative w-full flex flex-col md:flex-row items-start md:items-end justify-between gap-8 z-20"
       >
         <div className="w-full max-w-2xl text-left">
-          {/* Eyebrow: Slow Ambient Opacity Wave */}
-          <div className="overflow-hidden mb-3">
-            <motion.p
+          {/* Highlighted Location Badge with Frosted Espresso Background & Gold Border */}
+          <div className="overflow-hidden mb-4">
+            <motion.div
               animate={{
-                opacity: [0.82, 1, 0.82],
+                opacity: [0.88, 1, 0.88],
               }}
               transition={{
                 duration: 6,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#E5C99B] font-bold drop-shadow-xs"
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#1C150F]/80 backdrop-blur-md border border-[#E5C99B]/45 shadow-[0_4px_16px_rgba(12,9,7,0.65)]"
             >
-              NORTH BANGALORE &bull; HESARAGHATTA ROAD
-            </motion.p>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E5C99B]" />
+              <p className="text-[10.5px] sm:text-xs tracking-[0.26em] uppercase text-[#F4DFB6] font-bold">
+                NORTH BANGALORE &bull; HESARAGHATTA ROAD
+              </p>
+            </motion.div>
           </div>
 
           {/* Clean Luxury Headline (Exact Original Structure & Font Weight) */}

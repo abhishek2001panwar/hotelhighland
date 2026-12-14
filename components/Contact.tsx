@@ -13,7 +13,7 @@ export default function ContactPage() {
         {/* Subtle Brand Badge & Bold Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
           <div className="flex items-center gap-2.5 mb-3">
-           
+            <span className="w-5 h-[1.5px] bg-[#A1611D]" />
             <p className="text-[11px] sm:text-xs font-sans tracking-[0.28em] uppercase text-[#A1611D] font-bold">
               Inquiries &bull; Direct Access
             </p>
@@ -27,25 +27,37 @@ export default function ContactPage() {
         {/* 2-Column Balanced Dossier Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           
-          {/* LEFT: Property Dossier & Bold Contact Details */}
+          {/* LEFT: Property Dossier & Refined Typographic Highlights */}
           <div className="lg:col-span-5 bg-[#F4EFE6] rounded-2xl border border-[#DDD4C4] p-7 sm:p-10 shadow-xs space-y-8">
             
             {/* Location */}
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <MapPin className="w-3.5 h-3.5 text-[#A1611D] stroke-[2.2]" />
+              <div className="flex items-center gap-2 mb-2.5">
+                <MapPin className="w-3.5 h-3.5 text-[#A1611D] stroke-[2.3]" />
                 <span className="text-[11px] font-sans tracking-[0.24em] uppercase text-[#A1611D] font-bold">
                   The Property
                 </span>
               </div>
-              <p className="font-serif text-xl sm:text-2xl font-bold text-[#3A2D21] mb-2">
+
+              <p className="font-serif text-2xl sm:text-[26px] font-bold text-[#1C150F] mb-2.5 tracking-tight">
                 Highland Hotel Bengaluru
               </p>
-              <p className="text-xs sm:text-[13px] text-[#3A2D21] font-semibold leading-relaxed">
-                #4 &amp; 5, MM Heights, Opposite Sapthagiri NPS University,<br />
-                Chikkasandra, Hesaraghatta Main Road,<br />
-                Bangalore – 560073, Karnataka, India.
-              </p>
+
+              <address className="not-italic text-xs sm:text-[13.5px] text-[#4E3E2E] font-medium leading-relaxed">
+                <strong className="font-bold text-[#1C150F]">
+                  #4 &amp; 5, MM Heights,
+                </strong>{" "}
+                Opposite Sapthagiri NPS University,
+                <br />
+                <strong className="font-bold text-[#1C150F] underline decoration-[#A1611D]/45 underline-offset-4">
+                  Chikkasandra, Hesaraghatta Main Road,
+                </strong>
+                <br />
+                <strong className="font-bold text-[#1C150F]">
+                  Bangalore – 560073,
+                </strong>{" "}
+                Karnataka, India.
+              </address>
 
               <a
                 href="https://maps.google.com/?q=Highland+Hotel+Bengaluru"
@@ -58,33 +70,53 @@ export default function ContactPage() {
               </a>
             </div>
 
-            {/* Direct Lines (Bolded for Maximum Visibility) */}
+            {/* Direct Lines */}
             <div className="pt-6 border-t border-[#DDD4C4] space-y-3">
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#A1611D] stroke-[2.2]" />
+                <Phone className="w-3.5 h-3.5 text-[#A1611D] stroke-[2.3]" />
                 <span className="text-[11px] font-sans tracking-[0.24em] uppercase text-[#A1611D] font-bold">
                   Direct Reservation &amp; Desk
                 </span>
               </div>
 
-              <div className="space-y-1.5 font-serif text-lg sm:text-xl font-bold text-[#3A2D21]">
-                <a href="tel:+919035034418" className="block hover:text-[#A1611D] transition-colors">
+              <div className="space-y-1 font-serif text-xl sm:text-2xl font-semibold text-[#1C150F] tracking-tight">
+                <a
+                  href="tel:+919035034418"
+                  className="block hover:text-[#A1611D] transition-colors"
+                >
                   +91 90350 34418
                 </a>
-                <a href="tel:+917619231899" className="block hover:text-[#A1611D] transition-colors">
+                <a
+                  href="tel:+917619231899"
+                  className="block hover:text-[#A1611D] transition-colors"
+                >
                   +91 76192 31899
                 </a>
               </div>
 
-              <div className="text-xs font-sans font-bold text-[#3A2D21] pt-1">
-                Reception: <a href="tel:08028396918" className="hover:text-[#A1611D]">080 28396918</a> &bull;{" "}
-                <a href="tel:08028391199" className="hover:text-[#A1611D]">080 28391199</a>
+              <div className="text-xs sm:text-[13px] font-sans font-semibold text-[#4E3E2E] pt-1">
+                <span className="text-[#A1611D] font-bold uppercase tracking-wider text-[10px] mr-1.5">
+                  Reception:
+                </span>
+                <a
+                  href="tel:08028396918"
+                  className="text-[#1C150F] font-bold hover:text-[#A1611D] transition-colors"
+                >
+                  080 28396918
+                </a>
+                <span className="mx-2 text-[#A1611D]">&bull;</span>
+                <a
+                  href="tel:08028391199"
+                  className="text-[#1C150F] font-bold hover:text-[#A1611D] transition-colors"
+                >
+                  080 28391199
+                </a>
               </div>
 
               <div className="pt-1">
                 <a
                   href="mailto:info@highlandhotel.in"
-                  className="inline-flex items-center gap-2 text-xs tracking-wider uppercase text-[#3A2D21] hover:text-[#A1611D] font-bold underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center gap-2 text-xs tracking-wider uppercase text-[#1C150F] hover:text-[#A1611D] font-bold underline decoration-[#A1611D]/45 underline-offset-4 transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#A1611D]" />
                   <span>info@highlandhotel.in</span>
@@ -99,16 +131,28 @@ export default function ContactPage() {
               </span>
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="border-r border-[#DDD4C4] pr-2">
-                  <p className="font-serif text-lg font-bold text-[#3A2D21]">38 min</p>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A4A3B] mt-0.5">BLR Airport</p>
+                  <p className="font-serif text-lg sm:text-xl font-bold text-[#1C150F]">
+                    38 min
+                  </p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A4A3B] mt-0.5">
+                    BLR Airport
+                  </p>
                 </div>
                 <div className="border-r border-[#DDD4C4] pr-2">
-                  <p className="font-serif text-lg font-bold text-[#3A2D21]">22 min</p>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A4A3B] mt-0.5">Yeshwantpur</p>
+                  <p className="font-serif text-lg sm:text-xl font-bold text-[#1C150F]">
+                    22 min
+                  </p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A4A3B] mt-0.5">
+                    Yeshwantpur
+                  </p>
                 </div>
                 <div>
-                  <p className="font-serif text-lg font-bold text-[#3A2D21]">25 min</p>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A4A3B] mt-0.5">Manyata Tech</p>
+                  <p className="font-serif text-lg sm:text-xl font-bold text-[#1C150F]">
+                    25 min
+                  </p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A4A3B] mt-0.5">
+                    Manyata Tech
+                  </p>
                 </div>
               </div>
             </div>
@@ -195,7 +239,7 @@ export default function ContactPage() {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2.5 bg-[#A1611D]  text-[#FDFBF7] font-sans text-xs uppercase tracking-[0.2em] font-bold px-8 py-4 rounded-md transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md active:scale-[0.98] group"
+                    className="inline-flex items-center justify-center gap-2.5 bg-[#A1611D] hover:bg-[#865017] text-[#FDFBF7] font-sans text-xs uppercase tracking-[0.2em] font-bold px-8 py-4 rounded-md transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md active:scale-[0.98] group"
                   >
                     <span>Submit Inquiry</span>
                     <ArrowUpRight className="w-4 h-4 stroke-[2.2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

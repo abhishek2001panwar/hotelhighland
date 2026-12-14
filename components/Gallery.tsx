@@ -50,13 +50,13 @@ const galleryItems: GalleryItem[] = [
     alt: "Highland Hotel Luxury Interiors",
     src: "https://hsrtiles.in/wp-content/uploads/2026/12/C1094.mp4",
   },
-  {
-    id: 6,
-    type: "video",
-    orientation: "portrait",
-    alt: "Highland Hotel Evening Serenity",
-    src: "https://hsrtiles.in/wp-content/uploads/2026/12/C0995.mp4",
-  },
+  // {
+  //   id: 6,
+  //   type: "video",
+  //   orientation: "portrait",
+  //   alt: "Highland Hotel Evening Serenity",
+  //   src: "https://hsrtiles.in/wp-content/uploads/2026/12/C0995.mp4",
+  // },
 
   // Landscape Videos
   {
