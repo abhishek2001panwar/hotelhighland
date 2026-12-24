@@ -84,32 +84,55 @@ export default function About() {
       {/* ========================================================
           01 - FULL PARALLAX HERO (ZERO BLACK / RED, BOLD ENQUIRIES)
       ======================================================== */}
-      <section
+   <section
         ref={heroRef}
-        className="relative w-full h-[90svh] min-h-[600px] max-h-[920px] overflow-hidden flex flex-col justify-end bg-[#14100C]"
+        className="relative w-full aspect-[16/10] sm:aspect-auto sm:h-[100dvh] min-h-[520px] sm:min-h-[640px] max-h-[1080px] overflow-hidden flex flex-col justify-end bg-[#14100C]"
       >
-        {/* Background Parallax Image */}
+        {/* 1. Full-Width Appearing Reveal + Un-Zoomed Parallax Image */}
         <motion.div
-          style={{ y: imageY }}
-          className="absolute inset-x-0 -top-[12%] h-[124%] w-full will-change-transform pointer-events-none transform-gpu"
+          initial={{ clipPath: "inset(4% 0% 4% 0%)", scale: 1.04, opacity: 0.4 }}
+          animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1, opacity: 1 }}
+          transition={{
+            clipPath: { duration: 1.4, ease: [0.22, 1, 0.36, 1] },
+            scale: { duration: 1.9, ease: [0.22, 1, 0.36, 1] },
+            opacity: { duration: 1.1, ease: "easeOut" },
+          }}
+          className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none will-change-[clip-path,transform,opacity] transform-gpu"
         >
-          <Image
-            src="https://hsrtiles.in/wp-content/uploads/2026/12/Gemini_Generated_Image_e63v2je63v2je63v.png"
-            alt="Highland Hotel Bengaluru Exterior and Grounds"
-            fill
-            priority
-            unoptimized
-            sizes="100vw"
-            className="object-cover object-center"
-            style={{
-              imageRendering: "-webkit-optimize-contrast",
-              backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden",
-            }}
-          />
+          <motion.div
+            style={{ y: imageY }}
+            className="relative w-full h-[108%] -top-[4%] will-change-transform transform-gpu"
+          >
+            <Image
+              src="https://hsrtiles.in/wp-content/uploads/2026/12/AR504303-1-scaled.jpg"
+              alt="Highland Hotel Bengaluru Full Building Exterior"
+              fill
+              priority
+              unoptimized
+              sizes="100vw"
+              className="object-cover object-center"
+              style={{
+                imageRendering: "-webkit-optimize-contrast",
+                backfaceVisibility: "hidden",
+                WebkitBackfaceVisibility: "hidden",
+              }}
+            />
+          </motion.div>
         </motion.div>
 
-        {/* Localized Left-Side Soft Black Overlay Behind Text Area Only */}
+        {/* 2. Subtle Gold Horizon Reveal Line */}
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0.85 }}
+          animate={{ scaleX: 1, opacity: [0.85, 1, 0] }}
+          transition={{
+            scaleX: { duration: 1.05, ease: [0.22, 1, 0.36, 1] },
+            opacity: { duration: 1.55, times: [0, 0.7, 1], ease: "easeInOut" },
+          }}
+          style={{ transformOrigin: "50% 50%" }}
+          className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#E5C99B] to-transparent z-30 pointer-events-none"
+        />
+
+        {/* 3. Localized Soft Dark Scrim Behind Left Text Only */}
         <div
           className="absolute bottom-0 left-0 w-full md:w-[72%] lg:w-[58%] h-[68%] sm:h-[62%] pointer-events-none z-10"
           style={{
@@ -118,32 +141,51 @@ export default function About() {
           }}
         />
 
-        {/* Minimal Left-Aligned Editorial Content */}
+        {/* 4. Staggered Appearing Editorial Content */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 pb-12 sm:pb-16 text-[#FDFBF7]"
+          className="relative z-20 w-full max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 pb-10 sm:pb-16 text-[#FDFBF7]"
         >
           <div className="max-w-2xl text-left">
-            {/* Highlighted Location Badge with Frosted Espresso Background & Gold Border */}
-            <div className="mb-4">
+            {/* Eyebrow Pill Reveal */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-4"
+            >
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#1C150F]/80 backdrop-blur-md border border-[#E5C99B]/45 shadow-[0_4px_16px_rgba(12,9,7,0.65)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E5C99B]" />
                 <p className="font-sans text-[10.5px] sm:text-xs tracking-[0.26em] uppercase text-[#F4DFB6] font-bold">
                   About Us &bull; Highland Hotel Bengaluru
                 </p>
               </div>
+            </motion.div>
+
+            {/* Headline Slide-Up Reveal */}
+            <div className="overflow-hidden">
+              <motion.h1
+                initial={{ opacity: 0, y: 26 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.0, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
+                className="font-serif text-3xl sm:text-5xl md:text-6xl uppercase tracking-[0.04em] leading-[1.12] drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]"
+              >
+                Embark on a Journey of <br className="hidden sm:inline" />
+                Wellness &amp; Luxury
+              </motion.h1>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl uppercase tracking-[0.04em] leading-[1.12] drop-shadow-[0_4px_18px_rgba(12,10,8,0.85)]">
-              Embark on a Journey of <br className="hidden sm:inline" />
-              Wellness &amp; Luxury
-            </h1>
-
-            <div className="mt-4 flex items-center gap-3 font-sans text-xs tracking-[0.25em] text-[#E5C99B] uppercase font-bold">
+            {/* Metadata Fade-In */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-4 flex items-center gap-3 font-sans text-xs tracking-[0.25em] text-[#E5C99B] uppercase font-bold"
+            >
               <span>Est. 2008</span>
               <span>&bull;</span>
               <span>North Bangalore</span>
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       </section>
@@ -342,7 +384,7 @@ export default function About() {
 
           <div className="lg:col-span-6 relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden border border-[#DDD4C4] shadow-md bg-[#EAE1D0] order-1 lg:order-2">
             <Image
-              src="/about/3.webp"
+              src="/rooms/1.webp"
               alt="Executive Suite at Highland Hotel Bengaluru"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

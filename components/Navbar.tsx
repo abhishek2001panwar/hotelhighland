@@ -22,25 +22,7 @@ const BOOK_NOW_URL =
 
 const navLinks: NavItem[] = [
   { label: "ABOUT US", href: "/about" },
-  { label: "BANQUET HALL", href: "/banquet" },
-  { label: "SANGAM GOSHALA", href: "/sangam" },
-  {
-    label: "AYURVEDA",
-    href: "/ayurveda",
-    sublinks: [
-      {
-        label: "Ayurveda Specialities",
-        subtext: "Traditional therapies, consultations & Panchakarma",
-        href: "/ayurveda",
-      },
-      {
-        label: "Yoga, Naturopathy & Acupuncture",
-        subtext: "Holistic meridian wellness & meditative flow",
-        href: "/yoga",
-      },
-    ],
-  },
-  {
+   {
     label: "CINNAMON",
     href: "/cinnamon",
     sublinks: [
@@ -56,7 +38,27 @@ const navLinks: NavItem[] = [
       },
     ],
   },
+  { label: "BANQUET HALL", href: "/banquet" },
+   {
+    label: "AYURVEDA",
+    href: "/ayurveda",
+    sublinks: [
+      {
+        label: "Ayurveda Specialities",
+        subtext: "Traditional therapies, consultations & Panchakarma",
+        href: "/ayurveda",
+      },
+      {
+        label: "Yoga, Naturopathy & Acupuncture",
+        subtext: "Holistic meridian wellness & meditative flow",
+        href: "/yoga",
+      },
+    ],
+  },
   { label: "COMBOS", href: "/combos" },
+  { label: "SANGAM GOSHALA", href: "/sangam" },
+ 
+ 
 ];
 
 const menuQuickLinks = [
